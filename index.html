@@ -117,6 +117,39 @@ body { padding: 18px 16px 40px; }
 .lp-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lp-link { color: var(--c1); font-weight: 700; }
 .lp-foot { text-align: center; font-size: 13px; color: var(--color-fg-muted); }
+
+.lp-note { border-radius: 18px; padding: 16px 20px; background: var(--warm-soft); border: 1px dashed var(--warm-line); font-size: 17px; }
+.lp-note b { color: var(--c1); }
+.lp-budgetbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.lp-budgetbar-label { font-weight: 800; font-size: 17px; }
+.lp-bbtn { font: inherit; font-weight: 800; font-size: 16px; border-radius: 999px; padding: 10px 18px; cursor: pointer; border: 2px solid var(--c2); background: var(--color-panel); color: var(--color-fg); }
+.lp-bbtn.is-on { background: linear-gradient(90deg, var(--c1), var(--c2)); color: #fff; border-color: transparent; box-shadow: 0 6px 16px rgba(255,61,87,0.3); }
+.lp-up { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.lp-up-col { border-radius: 18px; padding: 18px; background: var(--color-panel); border: 1px solid var(--color-border-line); }
+.lp-up-col.plus { border: 2px solid var(--c3); }
+.lp-up-k { font-size: 13px; font-weight: 800; color: var(--color-fg-muted); margin: 0 0 6px; }
+.lp-up-name { font-size: 19px; font-weight: 800; margin: 0; }
+.lp-up-price { font-size: 30px; font-weight: 800; color: var(--c1); margin: 4px 0 10px; font-variant-numeric: tabular-nums; }
+.lp-gains { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.lp-gains li { background: rgba(18,161,80,0.10); border-radius: 12px; padding: 8px 12px; font-size: 15px; }
+.lp-up-sum { font-size: 17px; margin: 0; }
+.lp-pros, .lp-cons { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.lp-pros li::before { content: '✓ '; color: var(--good); font-weight: 800; }
+.lp-cons li::before { content: '• '; color: var(--c2); font-weight: 800; }
+.lp-subh { font-size: 13px; font-weight: 800; color: var(--color-fg-muted); margin: 4px 0 0; }
+
+.lp-sale { position: relative; overflow: hidden; border-radius: 20px; padding: 18px 20px; color: #fff; background: linear-gradient(110deg, #1F0A12 0%, #5A0B2A 45%, #E8106E 100%); box-shadow: 0 12px 30px rgba(90,11,42,0.35); display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; }
+@media (max-width: 560px) { .lp-sale { grid-template-columns: 1fr; } }
+.lp-sale-tag { display: inline-block; background: var(--c3); color: #2A1408; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+.lp-sale-title { font-size: clamp(22px, 4.5vw, 30px); font-weight: 800; margin: 0; line-height: 1.2; }
+.lp-sale-title span { color: var(--c3); }
+.lp-sale-text { font-size: 15px; margin: 8px 0 0; opacity: 0.95; }
+.lp-sale-text b { color: var(--c3); }
+.lp-count { display: flex; gap: 8px; direction: ltr; }
+.lp-count div { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3); border-radius: 14px; padding: 8px 10px; text-align: center; min-width: 62px; }
+.lp-count b { display: block; font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.lp-count small { font-size: 11px; opacity: 0.85; }
+.lp-sale-badge { position: absolute; top: 12px; left: 14px; font-size: 26px; }
 @media (prefers-reduced-motion: reduce) { .lp-btn, .lp-pc { transition: none; } .lp-btn:hover, .lp-pc:hover { transform: none; } }
 </style>
 </head>
@@ -148,10 +181,30 @@ body { padding: 18px 16px 40px; }
       <span class="lp-chip">📷 מצלמה טובה</span>
       <span class="lp-chip">🧠 32GB זיכרון</span>
       <span class="lp-chip">💾 512GB ומעלה</span>
-      <span class="lp-chip">💰 עד 3,200 ₪</span>
+      <span class="lp-chip">💰 עד 3,200 ₪ (ואפשרות ל־3,700)</span>
     </div>
     <div class="lp-date">המחירים נבדקו ב־29.11.2026 · יש לאמת מחיר עדכני לפני רכישה</div>
   </header>
+
+
+  <section class="lp-sale" id="cyber-monday">
+    <div>
+      <span class="lp-sale-tag">🔥 עכשיו: בלאק פריידיי ← סייבר מאנדיי</span>
+      <p class="lp-sale-title">סייבר מאנדיי <span>מחר, יום שני 30.11</span></p>
+      <p class="lp-sale-text" data-draw="sale-text">בלאק פריידיי היה ביום שישי, והמבצעים ממשיכים עד סוף סייבר מאנדיי. באמזון הם נגמרים בסוף יום שני לפי שעון ארה״ב, כלומר <b>ביום שלישי ב־10:00 בבוקר שעון ישראל</b>. אחרי זה המחירים עלולים לעלות, אז זה הזמן לבדוק את המחשבים מאמזון ולהזמין.</p>
+    </div>
+    <div class="lp-count" data-draw="countdown" aria-label="זמן שנותר לסוף סייבר מאנדיי"></div>
+  </section>
+
+  <section class="lp-note" id="for-tal">
+    <b>טל, ריכזנו כאן הכול בשבילך:</b> לכל מחשב רואים מה טוב בו ועל מה מוותרים, כמה הוא עולה עד הבית, ואיפה קונים. אפשר גם לבדוק מה משתנה אם מוסיפים <b>500 ₪</b> לתקציב.
+  </section>
+
+  <section class="lp-budgetbar" id="budget">
+    <span class="lp-budgetbar-label">התקציב:</span>
+    <button type="button" class="lp-bbtn is-on" data-budget="3200">3,200 ₪</button>
+    <button type="button" class="lp-bbtn" data-budget="3700">3,700 ₪ (+500)</button>
+  </section>
 
   <section class="lp-pick" id="pick">
     <span class="lp-ribbon">⭐ הבחירה שלנו</span>
@@ -181,7 +234,7 @@ body { padding: 18px 16px 40px; }
 
   <section class="lp-sec" id="price-chart">
     <h2 class="lp-h2"><span class="lp-h2-dot"></span>כמה זה עולה עד הבית?</h2>
-    <p class="lp-cap">מחיר סופי כולל משלוח ומע״מ. הקו הוורוד הוא התקציב. נגיעה או מעבר עם העכבר על פס מראים פירוט.</p>
+    <p class="lp-cap">מחיר סופי כולל משלוח ומע״מ. הקו הוורוד הוא התקציב שבחרתם למעלה. נגיעה או מעבר עם העכבר על פס מראים פירוט.</p>
     <div class="lp-chartbox">
       <div class="lp-legend">
         <span><span class="lp-sw" style="background: linear-gradient(90deg, #FF3D57, #FF7A1A)"></span>בתוך התקציב</span>
@@ -192,9 +245,15 @@ body { padding: 18px 16px 40px; }
     </div>
   </section>
 
+  <section class="lp-sec" id="upgrade">
+    <h2 class="lp-h2"><span class="lp-h2-dot"></span>מה נותנים עוד 500 ₪?</h2>
+    <p class="lp-cap">המחשב הכי טוב שנכנס ב־3,200 ₪ מול הכי טוב שנכנס ב־3,700 ₪.</p>
+    <div class="lp-up" data-draw="upgrade"></div>
+  </section>
+
   <section class="lp-sec" id="options">
     <h2 class="lp-h2"><span class="lp-h2-dot"></span>כל האפשרויות</h2>
-    <p class="lp-cap">מסודר מהמומלץ ביותר. ★ = ציון יחסי של סוללה ומצלמה.</p>
+    <p class="lp-cap">מסודר מהמומלץ ביותר לתקציב שבחרתם. ★ = ציון יחסי של סוללה ומצלמה.</p>
     <div class="lp-grid" data-draw="cards"></div>
   </section>
 
@@ -295,9 +354,12 @@ window.lpJoin = () => {
 window.lpRank = (rows) => rows.slice().sort((a, b) => {
   const fa = a.meets_all && a.total_ils <= window.BUDGET, fb = b.meets_all && b.total_ils <= window.BUDGET;
   if (fa !== fb) return fb - fa;
+  if (fa && fb) return (b.score - a.score) || (a.total_ils - b.total_ils);
   if (a.meets_all !== b.meets_all) return b.meets_all - a.meets_all;
   return a.total_ils - b.total_ils;
 });
+window.lpBest = (budget) => lpJoin().filter((r) => r.meets_all && r.total_ils <= budget)
+  .sort((a, b) => (b.score - a.score) || (a.total_ils - b.total_ils))[0];
 window.lpEl = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 window.lpStars = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
 window.lpBuy = (u, cls, label) => {
@@ -314,19 +376,18 @@ window.lpPlaceholder = (el, st, msg) => {
 </script>
 
 <script>
-const BUDGET = window.BUDGET;
 
 dash.draw('pick', (el) => {
   const st = lpState();
   if (st !== 'ok') return lpPlaceholder(el, st, 'הנתונים לא נטענו.');
   el.classList.remove('dash-skeleton');
   el.replaceChildren();
-  const top = lpRank(lpJoin()).find((r) => r.meets_all && r.total_ils <= BUDGET);
+  const top = lpBest(window.BUDGET);
   if (!top) { el.textContent = 'אף דגם לא עומד בכל הדרישות בתוך התקציב.'; return; }
   const a = lpEl('div');
   a.append(lpEl('p', 'lp-pick-name', top.name));
-  a.append(lpEl('p', 'lp-pick-store', 'נמכר ב' + top.store));
-  a.append(lpEl('p', 'lp-pick-why', 'עומד בכל הדרישות ונשאר בתוך התקציב, כולל משלוח ומע״מ.'));
+  a.append(lpEl('p', 'lp-pick-store', 'נמכר ב־' + top.store));
+  a.append(lpEl('p', 'lp-pick-why', 'הכי טוב שעומד בכל הדרישות בתקציב של ' + lpFmt(window.BUDGET) + ', כולל משלוח ומע״מ.'));
   const f = lpEl('div', 'lp-feats');
   f.append(lpEl('span', 'lp-feat', '💻 ' + top.screen));
   f.append(lpEl('span', 'lp-feat', '⚡ ' + top.cpu));
@@ -344,11 +405,11 @@ dash.draw('count-in', (el) => {
   const st = lpState();
   if (st !== 'ok') return lpPlaceholder(el, st, '—');
   const rows = lpJoin();
-  el.textContent = rows.filter((r) => r.total_ils <= BUDGET).length + ' מתוך ' + rows.length;
+  el.textContent = rows.filter((r) => r.total_ils <= window.BUDGET).length + ' מתוך ' + rows.length;
 });
 dash.draw('count-note', (el) => {
   if (lpState() !== 'ok') { el.textContent = ''; return; }
-  const n = lpJoin().filter((r) => r.total_ils <= BUDGET && r.meets_all).length;
+  const n = lpJoin().filter((r) => r.total_ils <= window.BUDGET && r.meets_all).length;
   el.textContent = n === 1 ? 'רק אחד מהם עומד בכל הדרישות' : 'מהם ' + n + ' עומדים בכל הדרישות';
 });
 
@@ -376,11 +437,11 @@ dash.draw('chart', (el) => {
   const rows = lpJoin().sort((a, b) => a.total_ils - b.total_ils);
   el.replaceChildren();
   el.setAttribute('role', 'img');
-  el.setAttribute('aria-label', 'מחיר סופי משוער לכל דגם מול תקציב של 3,200 שקל');
-  const max = Math.max(BUDGET, ...rows.map((r) => r.total_ils)) * 1.16;
+  el.setAttribute('aria-label', 'מחיר סופי משוער לכל דגם מול תקציב של ' + window.BUDGET + ' שקל');
+  const max = Math.max(window.BUDGET, ...rows.map((r) => r.total_ils)) * 1.16;
   const tip = lpEl('div', 'lp-tip'); tip.hidden = true;
   rows.forEach((r, i) => {
-    const inB = r.total_ils <= BUDGET;
+    const inB = r.total_ils <= window.BUDGET;
     const row = lpEl('div', 'lp-bar-row');
     const track = lpEl('div', 'lp-bar-track');
     const fill = lpEl('div', 'lp-bar-fill');
@@ -389,8 +450,8 @@ dash.draw('chart', (el) => {
     if (!r.meets_all) fill.style.opacity = '0.5';
     const val = lpEl('span', 'lp-bar-val', lpFmt(r.total_ils));
     val.style.right = 'calc(' + (r.total_ils / max * 100) + '% + 8px)';
-    const bl = lpEl('div', 'lp-budget'); bl.style.right = (BUDGET / max * 100) + '%';
-    if (i === 0) bl.append(lpEl('span', 'lp-budget-label', 'תקציב ' + lpFmt(BUDGET)));
+    const bl = lpEl('div', 'lp-budget'); bl.style.right = (window.BUDGET / max * 100) + '%';
+    if (i === 0) bl.append(lpEl('span', 'lp-budget-label', 'תקציב ' + lpFmt(window.BUDGET)));
     track.append(fill, val, bl);
     row.append(lpEl('div', 'lp-bar-name', r.name), track);
     const show = (ev) => {
@@ -422,7 +483,7 @@ dash.draw('cards', (el) => {
   if (st !== 'ok') return lpPlaceholder(el, st, 'הכרטיסים לא נטענו.');
   el.replaceChildren();
   lpRank(lpJoin()).forEach((r, i) => {
-    const inB = r.total_ils <= BUDGET;
+    const inB = r.total_ils <= window.BUDGET;
     const c = lpEl('article', 'lp-pc' + (i === 0 && r.meets_all && inB ? ' is-top' : ''));
     const head = lpEl('div', 'lp-pc-head');
     const t = lpEl('div');
@@ -448,6 +509,8 @@ dash.draw('cards', (el) => {
     tags.append(lpEl('span', 'lp-tag', r.condition));
     tags.append(lpEl('span', 'lp-tag ' + (r.verified === 'מאומת' ? 'ok' : (r.verified === 'לא אומת' ? 'bad' : 'warn')), 'מחיר: ' + r.verified));
     c.append(tags);
+    if (r.pros && r.pros.length) { c.append(lpEl('p', 'lp-subh', 'למה כדאי')); const u = lpEl('ul', 'lp-pros'); r.pros.forEach((t) => u.append(lpEl('li', null, t))); c.append(u); }
+    if (r.cons && r.cons.length) { c.append(lpEl('p', 'lp-subh', 'על מה מוותרים')); const u = lpEl('ul', 'lp-cons'); r.cons.forEach((t) => u.append(lpEl('li', null, t))); c.append(u); }
     c.append(lpEl('p', 'lp-pc-note', r.price_note));
     c.append(lpBuy(r.url, 'lp-btn lp-btn-sm', 'לעמוד הרכישה ←'));
     el.append(c);
@@ -472,6 +535,75 @@ dash.draw('rows', (tb) => {
     tb.append(tr);
   });
 });
+</script>
+
+
+<script>
+dash.draw('upgrade', (el) => {
+  const st = lpState();
+  if (st !== 'ok') return lpPlaceholder(el, st, '—');
+  el.replaceChildren();
+  const lo = lpBest(3200), hi = lpBest(3700);
+  const col = (k, r, cls) => {
+    const c = lpEl('div', 'lp-up-col' + (cls ? ' ' + cls : ''));
+    c.append(lpEl('p', 'lp-up-k', k));
+    if (!r) { c.append(lpEl('p', 'lp-up-name', 'אין דגם שעומד בכל הדרישות')); return c; }
+    c.append(lpEl('p', 'lp-up-name', r.name), lpEl('p', 'lp-up-price', lpFmt(r.total_ils)));
+    const u = lpEl('ul', 'lp-pros'); (r.pros || []).slice(0, 3).forEach((t) => u.append(lpEl('li', null, t))); c.append(u);
+    return c;
+  };
+  el.append(col('בתקציב 3,200 ₪', lo), col('בתקציב 3,700 ₪ (+500)', hi, 'plus'));
+  const box = lpEl('div', 'lp-up-col');
+  if (!lo || !hi || lo.id === hi.id) {
+    box.append(lpEl('p', 'lp-up-sum', 'התוספת לא משנה את הבחירה המומלצת.'));
+  } else {
+    box.append(lpEl('p', 'lp-up-k', 'מה מקבלים בתוספת של ' + lpFmt(hi.total_ils - lo.total_ils)));
+    const g = lpEl('ul', 'lp-gains');
+    const add = (t) => g.append(lpEl('li', null, t));
+    if (hi.screen !== lo.screen) add('💻 מסך: ' + hi.screen + ' במקום ' + lo.screen);
+    if ((hi.battery_wh || 0) > (lo.battery_wh || 0)) add('🔋 סוללה גדולה יותר: ' + hi.battery_wh + 'Wh במקום ' + lo.battery_wh + 'Wh');
+    if (hi.camera_score > lo.camera_score) add('📷 מצלמה: ' + hi.camera + ' במקום ' + lo.camera);
+    if (hi.origin === 'israel' && lo.origin !== 'israel') add('🇮🇱 קנייה בארץ במקום הזמנה מחו״ל');
+    box.append(g);
+  }
+  const newly = lpJoin().filter((r) => r.total_ils > 3200 && r.total_ils <= 3700).sort((a, b) => a.total_ils - b.total_ils);
+  if (newly.length) {
+    box.append(lpEl('p', 'lp-subh', 'נכנסים לתקציב עם התוספת:'));
+    const u = lpEl('ul', 'lp-cons'); newly.forEach((r) => u.append(lpEl('li', null, r.name + ' · ' + lpFmt(r.total_ils) + (r.meets_all ? '' : ' (עם פשרות)')))); box.append(u);
+  }
+  el.append(box);
+});
+
+document.querySelectorAll('.lp-bbtn').forEach((b) => b.addEventListener('click', () => {
+  window.BUDGET = Number(b.dataset.budget);
+  document.querySelectorAll('.lp-bbtn').forEach((x) => x.classList.toggle('is-on', x === b));
+  dash._run();
+}));
+</script>
+
+<script>
+/* Countdown to the end of Cyber Monday in the US (Mon 30.11.2026, 23:59 Pacific = Tue 01.12.2026, 09:59 Israel). Plain clock code, no data. */
+(function () {
+  const END = Date.parse('2026-12-01T07:59:59Z');
+  const box = document.querySelector('[data-draw="countdown"]');
+  const sale = document.getElementById('cyber-monday');
+  if (!box) return;
+  const tick = () => {
+    const ms = END - Date.now();
+    box.replaceChildren();
+    if (ms <= 0) {
+      const d = document.createElement('div'); d.innerText = 'המבצע הסתיים'; box.append(d);
+      sale.querySelector('.lp-sale-title').textContent = 'סייבר מאנדיי הסתיים';
+      return;
+    }
+    const s = Math.floor(ms / 1000);
+    [['ימים', Math.floor(s / 86400)], ['שעות', Math.floor(s % 86400 / 3600)], ['דקות', Math.floor(s % 3600 / 60)], ['שניות', s % 60]].forEach(([l, v]) => {
+      const d = document.createElement('div'); const b = document.createElement('b'); b.textContent = String(v).padStart(2, '0');
+      const sm = document.createElement('small'); sm.textContent = l; d.append(b, sm); box.append(d);
+    });
+  };
+  tick(); setInterval(tick, 1000);
+})();
 </script>
 
 <script>
