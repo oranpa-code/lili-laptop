@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לילי־טק · המחשב החדש של סבתא לילי</title>
+<meta name="description" content="השוואת מחשבים ניידים לסבתא לילי: מחיר עד הבית, מפרט וקישורי רכישה.">
+<meta property="og:title" content="לילי־טק · המחשב החדש של סבתא לילי">
+<meta property="og:description" content="כל האפשרויות במקום אחד: כמה זה עולה עד הבית, מה מקבלים, ואיפה קונים.">
+<meta name="theme-color" content="#FF3D57">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='18' fill='%23FF3D57'/%3E%3Crect x='13' y='16' width='38' height='25' rx='4' fill='%23FF7A1A'/%3E%3Crect x='16' y='19' width='32' height='19' rx='2.5' fill='%23FFF4E8'/%3E%3Cpath d='M32 34.5c-5-3.4-7.6-5.8-7.6-8.6 0-2 1.6-3.5 3.5-3.5 1.6 0 3 .9 4.1 2.4 1.1-1.5 2.5-2.4 4.1-2.4 1.9 0 3.5 1.5 3.5 3.5 0 2.8-2.6 5.2-7.6 8.6z' fill='%23FF3D57'/%3E%3Cpath d='M8 43h48l-3.5 5.5a3 3 0 0 1-2.5 1.5H14a3 3 0 0 1-2.5-1.5z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: 'Rubik'; src: url('fonts/Rubik.woff2') format('woff2'); font-weight: 300 900; font-style: normal; font-display: swap; }
+:root {
+  --color-fg: #2A1408; --color-fg-muted: #7A5A4A; --color-bg: #FFF8F2; --color-panel: #FFFFFF; --color-border-line: #F1DDD0;
+  --cds-gap-xl: 30px; --cds-surface-popover: #FFFFFF; --cds-border: #F1DDD0; --cds-shadow-popover: 0 10px 30px rgba(120,40,0,0.18);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --color-fg: #FCEFE6; --color-fg-muted: #C9AFA0; --color-bg: #1C1210; --color-panel: #27191500; --color-panel: #2A1B16; --color-border-line: #4A3128; --cds-surface-popover: #33221B; --cds-border: #4A3128; }
+}
+html, body { margin: 0; background: var(--color-bg); }
+body { padding: 18px 16px 40px; }
+.wrap { max-width: 1100px; margin: 0 auto; }
+.dash-skeleton:empty { min-height: 60px; border-radius: 14px; background: linear-gradient(90deg, rgba(255,122,26,0.08), rgba(255,122,26,0.18), rgba(255,122,26,0.08)); }
+
+.lp, .lp button, .lp table, .lp summary { font-family: 'Rubik', system-ui, sans-serif; }
+.lp { --c1: #FF3D57; --c2: #FF7A1A; --c3: #FFC21A; --c4: #E8106E; --warm-soft: rgba(255,122,26,0.10); --warm-line: rgba(255,122,26,0.35); --good: #12A150;
+  direction: rtl; text-align: right; color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-size: 16px; line-height: 1.55; }
+.lp * { box-sizing: border-box; }
+
+.lp-hero { position: relative; overflow: hidden; border-radius: 22px; padding: 28px 26px 26px; color: #fff; background: linear-gradient(125deg, var(--c4) 0%, var(--c1) 30%, var(--c2) 65%, var(--c3) 100%); box-shadow: 0 14px 40px rgba(232,16,110,0.25); }
+.lp-hero::before { content: ''; position: absolute; width: 340px; height: 340px; border-radius: 50%; background: rgba(255,255,255,0.14); top: -170px; left: -90px; }
+.lp-hero::after { content: ''; position: absolute; width: 220px; height: 220px; border-radius: 50%; background: rgba(255,255,255,0.10); bottom: -120px; left: 30%; }
+.lp-brand { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.lp-logo { width: 62px; height: 62px; flex: none; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.18)); }
+.lp-brand-name { font-weight: 800; font-size: 20px; letter-spacing: 0.3px; line-height: 1.1; }
+.lp-brand-tag { font-size: 13px; opacity: 0.92; }
+.lp-title { position: relative; z-index: 1; font-weight: 800; letter-spacing: -0.5px; font-size: clamp(32px, 6.5vw, 54px); line-height: 1.1; margin: 0; text-shadow: 0 2px 12px rgba(120,0,40,0.25); }
+.lp-title em { font-style: normal; background: rgba(255,255,255,0.22); padding: 0 10px; border-radius: 12px; }
+.lp-hero-sub { position: relative; z-index: 1; font-size: 17px; margin: 10px 0 18px; opacity: 0.96; max-width: 640px; }
+.lp-chips { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; }
+.lp-chip { background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.45); border-radius: 999px; padding: 5px 12px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.lp-date { position: relative; z-index: 1; font-size: 12px; opacity: 0.85; margin-top: 14px; }
+
+.lp-pick { position: relative; border-radius: 20px; padding: 24px; background: var(--color-panel); border: 2px solid var(--c2); box-shadow: 0 10px 30px rgba(255,122,26,0.18); }
+.lp-ribbon { position: absolute; top: -14px; right: 20px; background: linear-gradient(90deg, var(--c1), var(--c2)); color: #fff; font-weight: 800; font-size: 14px; padding: 5px 14px; border-radius: 999px; box-shadow: 0 4px 12px rgba(255,61,87,0.35); }
+.lp-pick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; align-items: center; margin-top: 6px; min-height: 160px; }
+.lp-pick-name { font-size: 24px; font-weight: 800; margin: 0; line-height: 1.25; }
+.lp-pick-store { color: var(--color-fg-muted); font-size: 15px; margin: 4px 0 12px; }
+.lp-pick-why { font-size: 16px; margin: 0; }
+.lp-pick-price { font-weight: 800; font-size: clamp(40px, 8vw, 56px); line-height: 1; color: var(--c1); font-variant-numeric: tabular-nums; margin: 0; }
+.lp-pick-pricecap { font-size: 14px; color: var(--color-fg-muted); margin: 6px 0 14px; }
+.lp-feats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.lp-feat { background: var(--warm-soft); border: 1px solid var(--warm-line); border-radius: 12px; padding: 6px 10px; font-size: 14px; }
+.lp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(90deg, var(--c1), var(--c2)); color: #fff !important; text-decoration: none; font-weight: 800; font-size: 18px; padding: 14px 26px; border-radius: 14px; box-shadow: 0 8px 20px rgba(255,61,87,0.35); transition: transform .15s ease; }
+.lp-btn:hover { transform: translateY(-2px); }
+.lp-btn-sm { font-size: 15px; padding: 10px 16px; border-radius: 12px; box-shadow: 0 5px 14px rgba(255,61,87,0.28); width: 100%; }
+
+.lp-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.lp-kpi { border-radius: 18px; padding: 18px; background: var(--color-panel); border: 1px solid var(--color-border-line); border-top: 5px solid var(--c2); }
+.lp-kpi:nth-child(2) { border-top-color: var(--c1); }
+.lp-kpi:nth-child(3) { border-top-color: var(--c3); }
+.lp-kpi-ico { font-size: 26px; line-height: 1; }
+.lp-kpi-label { color: var(--color-fg-muted); font-size: 14px; margin: 8px 0 2px; }
+.lp-kpi-value { font-weight: 800; font-size: 34px; margin: 0; font-variant-numeric: tabular-nums; min-height: 1.2em; }
+.lp-kpi-note { font-size: 14px; color: var(--color-fg-muted); margin: 2px 0 0; min-height: 1.2em; }
+
+.lp-sec { display: flex; flex-direction: column; gap: 10px; }
+.lp-h2 { font-size: 24px; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 10px; }
+.lp-h2-dot { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--c1), var(--c3)); flex: none; }
+.lp-cap { font-size: 15px; color: var(--color-fg-muted); margin: 0; }
+
+.lp-chartbox { border-radius: 20px; padding: 22px 20px 16px; background: var(--color-panel); border: 1px solid var(--color-border-line); }
+.lp-legend { display: flex; gap: 16px; font-size: 14px; color: var(--color-fg-muted); flex-wrap: wrap; margin-bottom: 26px; }
+.lp-sw { display: inline-block; width: 14px; height: 14px; border-radius: 5px; margin-left: 6px; vertical-align: -2px; }
+.lp-chart { position: relative; min-height: 320px; }
+.lp-bar-row { display: grid; grid-template-columns: minmax(120px, 32%) 1fr; align-items: center; gap: 12px; margin-bottom: 14px; }
+.lp-bar-name { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.lp-bar-track { position: relative; height: 34px; background: var(--warm-soft); border-radius: 999px; }
+.lp-bar-fill { position: absolute; top: 0; right: 0; height: 100%; border-radius: 999px; }
+.lp-bar-val { position: absolute; top: 50%; transform: translateY(-50%); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--color-fg); }
+.lp-budget { position: absolute; top: -7px; bottom: -7px; border-right: 3px dashed var(--c4); pointer-events: none; z-index: 2; }
+.lp-budget-label { position: absolute; top: -26px; transform: translateX(50%); font-size: 13px; font-weight: 800; color: #fff; background: var(--c4); padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.lp-tip { position: absolute; z-index: 5; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 14px; padding: 10px 14px; font-size: 14px; pointer-events: none; width: 250px; line-height: 1.6; border-top: 4px solid var(--c2); }
+
+.lp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.lp-pc { display: flex; flex-direction: column; gap: 10px; border-radius: 18px; padding: 18px; background: var(--color-panel); border: 1px solid var(--color-border-line); transition: transform .15s ease, box-shadow .15s ease; }
+.lp-pc:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(255,122,26,0.18); }
+.lp-pc.is-top { border: 2px solid var(--c2); }
+.lp-pc-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.lp-pc-name { font-size: 17px; font-weight: 800; margin: 0; line-height: 1.3; }
+.lp-pc-store { font-size: 13px; color: var(--color-fg-muted); margin: 2px 0 0; }
+.lp-badge { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; color: #fff; }
+.lp-badge.in { background: var(--good); }
+.lp-badge.out { background: var(--c1); }
+.lp-pc-price { font-weight: 800; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; margin: 4px 0 0; }
+.lp-pc-price.in { color: var(--good); }
+.lp-pc-price.out { color: var(--c1); }
+.lp-specs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.lp-specs li { display: flex; gap: 8px; align-items: baseline; }
+.lp-specs .ico { width: 22px; flex: none; text-align: center; }
+.lp-stars { color: var(--c2); letter-spacing: 1px; font-size: 13px; margin-right: 4px; }
+.lp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.lp-tag { font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--color-border-line); color: var(--color-fg-muted); }
+.lp-tag.ok { border-color: var(--good); color: var(--good); font-weight: 700; }
+.lp-tag.warn { border-color: var(--c2); color: var(--c2); font-weight: 700; }
+.lp-tag.bad { border-color: var(--c1); color: var(--c1); font-weight: 700; }
+.lp-pc-note { font-size: 13px; color: var(--color-fg-muted); margin: 0; flex: 1; }
+
+.lp-details { border-radius: 16px; border: 1px solid var(--color-border-line); background: var(--color-panel); padding: 14px 18px; }
+.lp-details summary { cursor: pointer; font-weight: 800; font-size: 17px; }
+.lp-details ul { margin: 12px 0 0; padding-right: 1.3em; line-height: 1.8; font-size: 15px; }
+.lp-tablewrap { overflow-x: auto; margin-top: 12px; border-radius: 12px; border: 1px solid var(--color-border-line); }
+.lp-table { border-collapse: collapse; width: 100%; min-width: 900px; font-size: 13px; }
+.lp-table th, .lp-table td { padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); text-align: right; vertical-align: top; }
+.lp-table th { background: var(--warm-soft); font-weight: 700; white-space: nowrap; }
+.lp-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lp-link { color: var(--c1); font-weight: 700; }
+.lp-foot { text-align: center; font-size: 13px; color: var(--color-fg-muted); }
+@media (prefers-reduced-motion: reduce) { .lp-btn, .lp-pc { transition: none; } .lp-btn:hover, .lp-pc:hover { transform: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="lp">
+
+  <header class="lp-hero" id="top">
+    <div class="lp-brand">
+      <svg class="lp-logo" viewBox="0 0 64 64" role="img" aria-label="הלוגו של לילי־טק: מחשב נייד עם לב">
+        <rect x="2" y="2" width="60" height="60" rx="18" fill="#fff"/>
+        <rect x="13" y="16" width="38" height="25" rx="4" fill="#FF7A1A"/>
+        <rect x="16" y="19" width="32" height="19" rx="2.5" fill="#FFF4E8"/>
+        <path d="M32 34.5c-5-3.4-7.6-5.8-7.6-8.6 0-2 1.6-3.5 3.5-3.5 1.6 0 3 .9 4.1 2.4 1.1-1.5 2.5-2.4 4.1-2.4 1.9 0 3.5 1.5 3.5 3.5 0 2.8-2.6 5.2-7.6 8.6z" fill="#FF3D57"/>
+        <path d="M8 43h48l-3.5 5.5a3 3 0 0 1-2.5 1.5H14a3 3 0 0 1-2.5-1.5z" fill="#E8106E"/>
+        <rect x="27" y="43" width="10" height="2.2" rx="1.1" fill="#fff" opacity=".7"/>
+        <path d="M50 6.5l1.6 3.7 3.9.6-2.9 2.7.8 3.9-3.4-2-3.4 2 .8-3.9-2.9-2.7 3.9-.6z" fill="#FFC21A"/>
+      </svg>
+      <div>
+        <div class="lp-brand-name">לילי־טק</div>
+        <div class="lp-brand-tag">בוחרים מחשב באהבה</div>
+      </div>
+    </div>
+    <h1 class="lp-title">המחשב החדש של <em>סבתא לילי</em></h1>
+    <p class="lp-hero-sub">כל האפשרויות במקום אחד: כמה זה עולה עד הבית, מה מקבלים, ואיפה קונים בלחיצה אחת.</p>
+    <div class="lp-chips">
+      <span class="lp-chip">💻 מסך 14–15.6 אינץ'</span>
+      <span class="lp-chip">🔋 סוללה טובה</span>
+      <span class="lp-chip">📷 מצלמה טובה</span>
+      <span class="lp-chip">🧠 32GB זיכרון</span>
+      <span class="lp-chip">💾 512GB ומעלה</span>
+      <span class="lp-chip">💰 עד 3,200 ₪</span>
+    </div>
+    <div class="lp-date">המחירים נבדקו ב־29.11.2026 · יש לאמת מחיר עדכני לפני רכישה</div>
+  </header>
+
+  <section class="lp-pick" id="pick">
+    <span class="lp-ribbon">⭐ הבחירה שלנו</span>
+    <div class="lp-pick-grid dash-skeleton" data-draw="pick"></div>
+  </section>
+
+  <section class="lp-kpis" id="kpis">
+    <div class="lp-kpi">
+      <div class="lp-kpi-ico">🎯</div>
+      <p class="lp-kpi-label">דגמים בתוך התקציב</p>
+      <p class="lp-kpi-value" data-draw="count-in">—</p>
+      <p class="lp-kpi-note" data-draw="count-note"></p>
+    </div>
+    <div class="lp-kpi">
+      <div class="lp-kpi-ico">🇮🇱</div>
+      <p class="lp-kpi-label">הכי זול בארץ שעומד בכל הדרישות</p>
+      <p class="lp-kpi-value" data-draw="il-price">—</p>
+      <p class="lp-kpi-note" data-draw="il-name"></p>
+    </div>
+    <div class="lp-kpi">
+      <div class="lp-kpi-ico">💸</div>
+      <p class="lp-kpi-label">חיסכון מול הקנייה הזולה בארץ</p>
+      <p class="lp-kpi-value" data-draw="save">—</p>
+      <p class="lp-kpi-note">בחירה שלנו לעומת הזולה בארץ</p>
+    </div>
+  </section>
+
+  <section class="lp-sec" id="price-chart">
+    <h2 class="lp-h2"><span class="lp-h2-dot"></span>כמה זה עולה עד הבית?</h2>
+    <p class="lp-cap">מחיר סופי כולל משלוח ומע״מ. הקו הוורוד הוא התקציב. נגיעה או מעבר עם העכבר על פס מראים פירוט.</p>
+    <div class="lp-chartbox">
+      <div class="lp-legend">
+        <span><span class="lp-sw" style="background: linear-gradient(90deg, #FF3D57, #FF7A1A)"></span>בתוך התקציב</span>
+        <span><span class="lp-sw" style="background: #B9A39A"></span>מעל התקציב</span>
+        <span>בהיר יותר = לא עומד בכל הדרישות</span>
+      </div>
+      <div class="lp-chart" data-draw="chart"></div>
+    </div>
+  </section>
+
+  <section class="lp-sec" id="options">
+    <h2 class="lp-h2"><span class="lp-h2-dot"></span>כל האפשרויות</h2>
+    <p class="lp-cap">מסודר מהמומלץ ביותר. ★ = ציון יחסי של סוללה ומצלמה.</p>
+    <div class="lp-grid" data-draw="cards"></div>
+  </section>
+
+  <details class="lp-details" id="full-table">
+    <summary>📋 לטבלה המלאה עם כל הפרטים</summary>
+    <div class="lp-tablewrap">
+      <table class="lp-table">
+        <thead><tr>
+          <th>דגם</th><th>מחיר סופי משוער</th><th>חנות</th><th>מסך</th><th>מעבד</th><th>זיכרון (GB)</th><th>אחסון (GB)</th><th>סוללה</th><th>מצלמה</th><th>מערכת הפעלה</th><th>אחריות</th><th>מחיר אומת?</th><th>הערה</th><th>קישור</th>
+        </tr></thead>
+        <tbody data-draw="rows"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="lp-details" id="notes">
+    <summary>💡 חשוב לדעת לפני שקונים</summary>
+    <ul>
+      <li>בהזמנה מחו״ל מעל 75$ משלמים מע״מ 18%. אמזון גובה אותו מראש בקופה, כך שהמחיר בקופה הוא הקובע.</li>
+      <li>מחירי אמזון משתנים כל יום. את המשלוח לישראל רואים רק בקופה, אחרי שבוחרים כתובת בישראל.</li>
+      <li>מחשב מאמזון מגיע עם מקלדת באנגלית בלבד ועם אחריות אמריקאית. מדבקות עברית למקלדת עולות כמה שקלים.</li>
+      <li>מה שמקפיץ את המחיר זו הדרישה ל־32GB. לגלישה, שיחות וידאו ותמונות, 16GB מספיק לגמרי, וזה פותח הרבה דגמים בארץ עם אחריות יבואן.</li>
+      <li>דגם „ללא מערכת הפעלה” צריך רישיון Windows בנפרד.</li>
+      <li>המחיר הסופי לחו״ל מחושב לפי שער דולר משוער ומשלוח משוער (מופיעים בקובץ הנתונים).</li>
+    </ul>
+  </details>
+
+  <p class="lp-foot">נבנה באהבה בשביל סבתא לילי 🧡</p>
+</div>
+</div>
+
+<script>
+/* Minimal stand-in for the dashboard runtime, so the same drawing code runs on a plain static site. */
+window.dash = (function () {
+  const sources = { laptops: { status: 'loading', data: [] } };
+  const calcs = {}; const draws = [];
+  const api = {
+    colors: ['#FF7A1A'],
+    data(id) {
+      if (sources[id]) return sources[id];
+      const c = calcs[id];
+      if (!c) return { status: 'missing', data: [] };
+      const ins = c.inputs.map((i) => api.data(i));
+      if (ins.some((x) => x.status !== 'ok')) return { status: ins.find((x) => x.status !== 'ok').status, data: null };
+      if (!('v' in c)) c.v = c.fn(...ins.map((x) => x.data));
+      return { status: 'ok', data: c.v };
+    },
+    calc(id, o) { calcs[id] = o; },
+    draw(name, fn) { draws.push([name, fn]); },
+    _set(id, s) { sources[id] = s; Object.values(calcs).forEach((c) => { delete c.v; }); api._run(); },
+    _run() { draws.forEach(([n, fn]) => document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => { try { fn(el); } catch (e) { console.error(n, e); } })); }
+  };
+  return api;
+})();
+</script>
+
+<script>
+window.BUDGET = 3200;
+
+dash.calc('totals', {
+  inputs: ['laptops'],
+  fn: (laptops) => laptops.map((r) => {
+    let base, ship, vat;
+    if (r.price_ils != null) {
+      base = Number(r.price_ils); ship = Number(r.ship_ils || 0); vat = 0;
+    } else {
+      const fx = Number(r.fx), v = Number(r.vat);
+      base = Number(r.price_usd) * fx; ship = Number(r.ship_usd || 0) * fx; vat = (base + ship) * v;
+    }
+    return { id: r.id, base_ils: Math.round(base), ship_ils: Math.round(ship), vat_ils: Math.round(vat), total_ils: Math.round(base + ship + vat) };
+  })
+});
+
+dash.calc('saving', {
+  inputs: ['laptops', 'totals'],
+  fn: (laptops, totals) => {
+    if (!totals) return null;
+    const t = new Map(totals.map((x) => [x.id, x.total_ils]));
+    const fit = laptops.filter((r) => r.meets_all).map((r) => ({ o: r.origin, p: t.get(r.id) }));
+    const min = (a) => a.length ? Math.min(...a) : null;
+    const all = min(fit.map((x) => x.p)), il = min(fit.filter((x) => x.o === 'israel').map((x) => x.p));
+    return (all == null || il == null) ? null : il - all;
+  }
+});
+
+window.lpFmt = (n) => '₪' + Number(n).toLocaleString('en-US');
+window.lpState = () => {
+  const l = dash.data('laptops'), t = dash.data('totals');
+  if (l.status === 'loading' || t.status === 'loading') return 'loading';
+  if (l.status !== 'ok' || t.status !== 'ok' || !t.data) return 'error';
+  return 'ok';
+};
+window.lpJoin = () => {
+  const l = dash.data('laptops'), t = dash.data('totals');
+  const byId = new Map(t.data.map((x) => [x.id, x]));
+  return l.data.map((r) => Object.assign({}, r, byId.get(r.id) || {}));
+};
+window.lpRank = (rows) => rows.slice().sort((a, b) => {
+  const fa = a.meets_all && a.total_ils <= window.BUDGET, fb = b.meets_all && b.total_ils <= window.BUDGET;
+  if (fa !== fb) return fb - fa;
+  if (a.meets_all !== b.meets_all) return b.meets_all - a.meets_all;
+  return a.total_ils - b.total_ils;
+});
+window.lpEl = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+window.lpStars = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
+window.lpBuy = (u, cls, label) => {
+  const s = String(u || '');
+  if (!/^https?:\/\//.test(s)) return lpEl('span', null, s);
+  const a = lpEl('a', cls, label); a.href = s; a.target = '_blank'; a.rel = 'noopener'; return a;
+};
+window.lpPlaceholder = (el, st, msg) => {
+  el.replaceChildren();
+  if (st === 'loading') return;
+  el.classList.remove('dash-skeleton');
+  el.textContent = msg;
+};
+</script>
+
+<script>
+const BUDGET = window.BUDGET;
+
+dash.draw('pick', (el) => {
+  const st = lpState();
+  if (st !== 'ok') return lpPlaceholder(el, st, 'הנתונים לא נטענו.');
+  el.classList.remove('dash-skeleton');
+  el.replaceChildren();
+  const top = lpRank(lpJoin()).find((r) => r.meets_all && r.total_ils <= BUDGET);
+  if (!top) { el.textContent = 'אף דגם לא עומד בכל הדרישות בתוך התקציב.'; return; }
+  const a = lpEl('div');
+  a.append(lpEl('p', 'lp-pick-name', top.name));
+  a.append(lpEl('p', 'lp-pick-store', 'נמכר ב' + top.store));
+  a.append(lpEl('p', 'lp-pick-why', 'עומד בכל הדרישות ונשאר בתוך התקציב, כולל משלוח ומע״מ.'));
+  const f = lpEl('div', 'lp-feats');
+  f.append(lpEl('span', 'lp-feat', '💻 ' + top.screen));
+  f.append(lpEl('span', 'lp-feat', '⚡ ' + top.cpu));
+  f.append(lpEl('span', 'lp-feat', '🔋 ' + top.battery));
+  f.append(lpEl('span', 'lp-feat', '📷 ' + top.camera));
+  a.append(f);
+  const b = lpEl('div');
+  b.append(lpEl('p', 'lp-pick-price', lpFmt(top.total_ils)));
+  b.append(lpEl('p', 'lp-pick-pricecap', 'מחיר משוער עד הבית · ' + (top.verified === 'מאומת' ? 'מחיר מאומת' : 'יש לאמת מחיר בקופה')));
+  b.append(lpBuy(top.url, 'lp-btn', 'לקנייה עכשיו ←'));
+  el.append(a, b);
+});
+
+dash.draw('count-in', (el) => {
+  const st = lpState();
+  if (st !== 'ok') return lpPlaceholder(el, st, '—');
+  const rows = lpJoin();
+  el.textContent = rows.filter((r) => r.total_ils <= BUDGET).length + ' מתוך ' + rows.length;
+});
+dash.draw('count-note', (el) => {
+  if (lpState() !== 'ok') { el.textContent = ''; return; }
+  const n = lpJoin().filter((r) => r.total_ils <= BUDGET && r.meets_all).length;
+  el.textContent = n === 1 ? 'רק אחד מהם עומד בכל הדרישות' : 'מהם ' + n + ' עומדים בכל הדרישות';
+});
+
+dash.draw('il-price', (el) => {
+  const st = lpState();
+  if (st !== 'ok') return lpPlaceholder(el, st, '—');
+  const il = lpJoin().filter((r) => r.origin === 'israel' && r.meets_all).sort((a, b) => a.total_ils - b.total_ils);
+  el.textContent = il.length ? lpFmt(il[0].total_ils) : 'אין';
+});
+dash.draw('il-name', (el) => {
+  if (lpState() !== 'ok') { el.textContent = ''; return; }
+  const il = lpJoin().filter((r) => r.origin === 'israel' && r.meets_all).sort((a, b) => a.total_ils - b.total_ils);
+  el.textContent = il.length ? il[0].name + ' · ' + il[0].verified : '';
+});
+
+dash.draw('save', (el) => {
+  const s = dash.data('saving');
+  if (s.status !== 'ok') return lpPlaceholder(el, s.status, '—');
+  el.textContent = s.data == null ? '—' : lpFmt(s.data);
+});
+
+dash.draw('chart', (el) => {
+  const st = lpState();
+  if (st !== 'ok') return lpPlaceholder(el, st, 'הגרף לא נטען.');
+  const rows = lpJoin().sort((a, b) => a.total_ils - b.total_ils);
+  el.replaceChildren();
+  el.setAttribute('role', 'img');
+  el.setAttribute('aria-label', 'מחיר סופי משוער לכל דגם מול תקציב של 3,200 שקל');
+  const max = Math.max(BUDGET, ...rows.map((r) => r.total_ils)) * 1.16;
+  const tip = lpEl('div', 'lp-tip'); tip.hidden = true;
+  rows.forEach((r, i) => {
+    const inB = r.total_ils <= BUDGET;
+    const row = lpEl('div', 'lp-bar-row');
+    const track = lpEl('div', 'lp-bar-track');
+    const fill = lpEl('div', 'lp-bar-fill');
+    fill.style.width = (r.total_ils / max * 100) + '%';
+    fill.style.background = inB ? 'linear-gradient(270deg, #FF3D57, #FF7A1A)' : '#B9A39A';
+    if (!r.meets_all) fill.style.opacity = '0.5';
+    const val = lpEl('span', 'lp-bar-val', lpFmt(r.total_ils));
+    val.style.right = 'calc(' + (r.total_ils / max * 100) + '% + 8px)';
+    const bl = lpEl('div', 'lp-budget'); bl.style.right = (BUDGET / max * 100) + '%';
+    if (i === 0) bl.append(lpEl('span', 'lp-budget-label', 'תקציב ' + lpFmt(BUDGET)));
+    track.append(fill, val, bl);
+    row.append(lpEl('div', 'lp-bar-name', r.name), track);
+    const show = (ev) => {
+      tip.replaceChildren(lpEl('b', null, r.name));
+      [
+        '🏪 ' + r.store,
+        'מחיר: ' + lpFmt(r.base_ils),
+        'משלוח: ' + lpFmt(r.ship_ils),
+        r.vat_ils ? 'מע״מ 18%: ' + lpFmt(r.vat_ils) : 'מע״מ: כלול במחיר',
+        'סה״כ: ' + lpFmt(r.total_ils),
+        r.meets_all ? '✅ עומד בכל הדרישות' : '⚠️ לא עומד בכל הדרישות'
+      ].forEach((t) => tip.append(lpEl('div', null, t)));
+      tip.hidden = false;
+      const box = el.getBoundingClientRect();
+      const x = (ev.clientX || box.left + box.width / 2) - box.left, y = (ev.clientY || box.top) - box.top;
+      tip.style.top = (y + 16) + 'px';
+      tip.style.left = Math.max(0, Math.min(x - 125, box.width - 250)) + 'px';
+    };
+    row.addEventListener('mousemove', show);
+    row.addEventListener('click', show);
+    row.addEventListener('mouseleave', () => { tip.hidden = true; });
+    el.append(row);
+  });
+  el.append(tip);
+});
+
+dash.draw('cards', (el) => {
+  const st = lpState();
+  if (st !== 'ok') return lpPlaceholder(el, st, 'הכרטיסים לא נטענו.');
+  el.replaceChildren();
+  lpRank(lpJoin()).forEach((r, i) => {
+    const inB = r.total_ils <= BUDGET;
+    const c = lpEl('article', 'lp-pc' + (i === 0 && r.meets_all && inB ? ' is-top' : ''));
+    const head = lpEl('div', 'lp-pc-head');
+    const t = lpEl('div');
+    t.append(lpEl('p', 'lp-pc-name', r.name));
+    t.append(lpEl('p', 'lp-pc-store', '🏪 ' + r.store));
+    head.append(t, lpEl('span', 'lp-badge ' + (inB ? 'in' : 'out'), inB ? '✓ בתקציב' : 'מעל התקציב'));
+    c.append(head);
+    c.append(lpEl('p', 'lp-pc-price ' + (inB ? 'in' : 'out'), lpFmt(r.total_ils)));
+    const ul = lpEl('ul', 'lp-specs');
+    const li = (ico, txt, stars) => {
+      const l = lpEl('li'); l.append(lpEl('span', 'ico', ico), lpEl('span', null, txt));
+      if (stars != null) l.append(lpEl('span', 'lp-stars', lpStars(stars)));
+      ul.append(l);
+    };
+    li('💻', r.screen);
+    li('⚡', r.cpu);
+    li('🧠', r.ram_gb + 'GB זיכרון · ' + (r.ssd_gb >= 1000 ? '1TB' : r.ssd_gb + 'GB') + ' אחסון');
+    li('🔋', r.battery, r.battery_score);
+    li('📷', r.camera, r.camera_score);
+    c.append(ul);
+    const tags = lpEl('div', 'lp-tags');
+    tags.append(lpEl('span', 'lp-tag' + (r.meets_all ? ' ok' : ''), r.meets_all ? '✅ עומד בכל הדרישות' : 'פשרה בסוללה/מצלמה/מעבד'));
+    tags.append(lpEl('span', 'lp-tag', r.condition));
+    tags.append(lpEl('span', 'lp-tag ' + (r.verified === 'מאומת' ? 'ok' : (r.verified === 'לא אומת' ? 'bad' : 'warn')), 'מחיר: ' + r.verified));
+    c.append(tags);
+    c.append(lpEl('p', 'lp-pc-note', r.price_note));
+    c.append(lpBuy(r.url, 'lp-btn lp-btn-sm', 'לעמוד הרכישה ←'));
+    el.append(c);
+  });
+});
+
+dash.draw('rows', (tb) => {
+  tb.replaceChildren();
+  const st = lpState();
+  if (st !== 'ok') {
+    const tr = lpEl('tr'); const td = lpEl('td', null, st === 'error' ? 'הטבלה לא נטענה.' : 'טוען…'); td.colSpan = 14; tr.append(td); tb.append(tr); return;
+  }
+  lpRank(lpJoin()).forEach((r) => {
+    const tr = lpEl('tr');
+    const cell = (txt, cls) => { const td = lpEl('td', cls, txt); tr.append(td); return td; };
+    cell(r.name).style.fontWeight = '700';
+    cell(lpFmt(r.total_ils), 'lp-num');
+    cell(r.store); cell(r.screen); cell(r.cpu);
+    cell(String(r.ram_gb), 'lp-num'); cell(String(r.ssd_gb), 'lp-num');
+    cell(r.battery); cell(r.camera); cell(r.os); cell(r.warranty); cell(r.verified); cell(r.price_note);
+    const td = lpEl('td'); td.append(lpBuy(r.url, 'lp-link', 'לקנייה ↗')); tr.append(td);
+    tb.append(tr);
+  });
+});
+</script>
+
+<script>
+dash._run();
+fetch('laptops.json', { cache: 'no-cache' })
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then((rows) => dash._set('laptops', { status: 'ok', data: rows }))
+  .catch((e) => { console.error(e); dash._set('laptops', { status: 'error', data: [] }); });
+let lpT; window.addEventListener('resize', () => { clearTimeout(lpT); lpT = setTimeout(dash._run, 150); });
+</script>
+</body>
+</html>
