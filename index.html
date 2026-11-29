@@ -183,7 +183,7 @@ body { padding: 18px 16px 40px; }
       <span class="lp-chip">💾 512GB ומעלה</span>
       <span class="lp-chip">💰 עד 3,200 ₪ (ואפשרות ל־3,700)</span>
     </div>
-    <div class="lp-date">המחירים נבדקו ב־29.11.2026 · יש לאמת מחיר עדכני לפני רכישה</div>
+    <div class="lp-date">המחירים נבדקו שוב ב־29.11.2026 בערב · יש לאמת מחיר בקופה לפני רכישה</div>
   </header>
 
 
@@ -197,13 +197,14 @@ body { padding: 18px 16px 40px; }
   </section>
 
   <section class="lp-note" id="for-tal">
-    <b>טל, ריכזנו כאן הכול בשבילך:</b> לכל מחשב רואים מה טוב בו ועל מה מוותרים, כמה הוא עולה עד הבית, ואיפה קונים. אפשר גם לבדוק מה משתנה אם מוסיפים <b>500 ₪</b> לתקציב.
+    <b>טל, ריכזנו כאן הכול בשבילך:</b> לכל מחשב רואים מה טוב בו ועל מה מוותרים, כמה הוא עולה עד הבית, ואיפה קונים. אפשר גם לבדוק מה משתנה אם מוסיפים <b>500 ₪</b> לתקציב.<br><br>⚠️ <b>עדכון אחרי בדיקה חוזרת של המחירים:</b> מחשב חדש שעומד בכל הדרישות (32GB, סוללה ומצלמה טובות, מעבד חדש) עולה היום יותר מ־4,600 ₪. מתחת ל־3,700 ₪ יש רק מחשבים עם פשרות. החלופה הכי משתלמת היא Zenbook עם 16GB זיכרון במקום 32GB, בכ־3,767 ₪.
   </section>
 
   <section class="lp-budgetbar" id="budget">
     <span class="lp-budgetbar-label">התקציב:</span>
     <button type="button" class="lp-bbtn is-on" data-budget="3200">3,200 ₪</button>
     <button type="button" class="lp-bbtn" data-budget="3700">3,700 ₪ (+500)</button>
+    <button type="button" class="lp-bbtn" data-budget="4800">4,800 ₪ (כל הדרישות)</button>
   </section>
 
   <section class="lp-pick" id="pick">
@@ -226,9 +227,9 @@ body { padding: 18px 16px 40px; }
     </div>
     <div class="lp-kpi">
       <div class="lp-kpi-ico">💸</div>
-      <p class="lp-kpi-label">חיסכון מול הקנייה הזולה בארץ</p>
+      <p class="lp-kpi-label">כמה עולה מחשב שעומד בכל הדרישות</p>
       <p class="lp-kpi-value" data-draw="save">—</p>
-      <p class="lp-kpi-note">בחירה שלנו לעומת הזולה בארץ</p>
+      <p class="lp-kpi-note" data-draw="full-name"></p>
     </div>
   </section>
 
@@ -247,7 +248,7 @@ body { padding: 18px 16px 40px; }
 
   <section class="lp-sec" id="upgrade">
     <h2 class="lp-h2"><span class="lp-h2-dot"></span>מה נותנים עוד 500 ₪?</h2>
-    <p class="lp-cap">המחשב הכי טוב שנכנס ב־3,200 ₪ מול הכי טוב שנכנס ב־3,700 ₪.</p>
+    <p class="lp-cap">המחשב הכי טוב שנכנס ב־3,200 ₪ מול הכי טוב שנכנס ב־3,700 ₪, לפי המחירים המעודכנים.</p>
     <div class="lp-up" data-draw="upgrade"></div>
   </section>
 
@@ -360,6 +361,8 @@ window.lpRank = (rows) => rows.slice().sort((a, b) => {
 });
 window.lpBest = (budget) => lpJoin().filter((r) => r.meets_all && r.total_ils <= budget)
   .sort((a, b) => (b.score - a.score) || (a.total_ils - b.total_ils))[0];
+window.lpBestAny = (budget) => lpJoin().filter((r) => r.total_ils <= budget)
+  .sort((a, b) => (b.meets_all - a.meets_all) || (b.score - a.score) || (a.total_ils - b.total_ils))[0];
 window.lpEl = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 window.lpStars = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
 window.lpBuy = (u, cls, label) => {
@@ -382,12 +385,14 @@ dash.draw('pick', (el) => {
   if (st !== 'ok') return lpPlaceholder(el, st, 'הנתונים לא נטענו.');
   el.classList.remove('dash-skeleton');
   el.replaceChildren();
-  const top = lpBest(window.BUDGET);
-  if (!top) { el.textContent = 'אף דגם לא עומד בכל הדרישות בתוך התקציב.'; return; }
+  let top = lpBest(window.BUDGET);
+  let compromise = false;
+  if (!top) { top = lpBestAny(window.BUDGET); compromise = true; }
+  if (!top) { el.textContent = 'אין מחשב ברשימה בתקציב הזה.'; return; }
   const a = lpEl('div');
   a.append(lpEl('p', 'lp-pick-name', top.name));
   a.append(lpEl('p', 'lp-pick-store', 'נמכר ב־' + top.store));
-  a.append(lpEl('p', 'lp-pick-why', 'הכי טוב שעומד בכל הדרישות בתקציב של ' + lpFmt(window.BUDGET) + ', כולל משלוח ומע״מ.'));
+  a.append(lpEl('p', 'lp-pick-why', compromise ? ('⚠️ אף מחשב שעומד בכל הדרישות לא נכנס ב־' + lpFmt(window.BUDGET) + '. זה הכי טוב שכן נכנס, עם פשרות: ' + (r => (r.cons || []).slice(0, 2).join(', '))(top) + '.') : ('הכי טוב שעומד בכל הדרישות בתקציב של ' + lpFmt(window.BUDGET) + ', כולל משלוח ומע״מ.')));
   const f = lpEl('div', 'lp-feats');
   f.append(lpEl('span', 'lp-feat', '💻 ' + top.screen));
   f.append(lpEl('span', 'lp-feat', '⚡ ' + top.cpu));
@@ -426,9 +431,15 @@ dash.draw('il-name', (el) => {
 });
 
 dash.draw('save', (el) => {
-  const s = dash.data('saving');
-  if (s.status !== 'ok') return lpPlaceholder(el, s.status, '—');
-  el.textContent = s.data == null ? '—' : lpFmt(s.data);
+  const st = lpState();
+  if (st !== 'ok') return lpPlaceholder(el, st, '—');
+  const f = lpJoin().filter((r) => r.meets_all).sort((a, b) => a.total_ils - b.total_ils)[0];
+  el.textContent = f ? 'מ־' + lpFmt(f.total_ils) : '—';
+});
+dash.draw('full-name', (el) => {
+  if (lpState() !== 'ok') { el.textContent = ''; return; }
+  const f = lpJoin().filter((r) => r.meets_all).sort((a, b) => a.total_ils - b.total_ils)[0];
+  el.textContent = f ? f.name + ' · ' + f.store : '';
 });
 
 dash.draw('chart', (el) => {
@@ -543,11 +554,12 @@ dash.draw('upgrade', (el) => {
   const st = lpState();
   if (st !== 'ok') return lpPlaceholder(el, st, '—');
   el.replaceChildren();
-  const lo = lpBest(3200), hi = lpBest(3700);
+  const lo = lpBestAny(3200), hi = lpBestAny(3700);
   const col = (k, r, cls) => {
     const c = lpEl('div', 'lp-up-col' + (cls ? ' ' + cls : ''));
     c.append(lpEl('p', 'lp-up-k', k));
-    if (!r) { c.append(lpEl('p', 'lp-up-name', 'אין דגם שעומד בכל הדרישות')); return c; }
+    if (!r) { c.append(lpEl('p', 'lp-up-name', 'אין מחשב ברשימה')); return c; }
+    if (!r.meets_all) c.append(lpEl('p', 'lp-up-k', '⚠️ עם פשרות'));
     c.append(lpEl('p', 'lp-up-name', r.name), lpEl('p', 'lp-up-price', lpFmt(r.total_ils)));
     const u = lpEl('ul', 'lp-pros'); (r.pros || []).slice(0, 3).forEach((t) => u.append(lpEl('li', null, t))); c.append(u);
     return c;
@@ -555,7 +567,9 @@ dash.draw('upgrade', (el) => {
   el.append(col('בתקציב 3,200 ₪', lo), col('בתקציב 3,700 ₪ (+500)', hi, 'plus'));
   const box = lpEl('div', 'lp-up-col');
   if (!lo || !hi || lo.id === hi.id) {
-    box.append(lpEl('p', 'lp-up-sum', 'התוספת לא משנה את הבחירה המומלצת.'));
+    box.append(lpEl('p', 'lp-up-sum', 'עוד 500 ₪ לא מכניסים אף מחשב טוב יותר לתקציב.'));
+    const near = lpJoin().filter((r) => r.total_ils > 3700).sort((a, b) => (b.score - a.score) || (a.total_ils - b.total_ils)).filter((r, i, arr) => r.total_ils <= Math.min(...arr.map((x) => x.total_ils)) + 600)[0];
+    if (near) { const pn = lpEl('p', 'lp-up-sum'); pn.style.marginTop = '10px'; pn.append('הכי קרוב: ', lpEl('b', null, near.name), ' ב־' + lpFmt(near.total_ils) + ' (עוד ' + lpFmt(near.total_ils - 3700) + ' מעל 3,700 ₪).'); box.append(pn); }
   } else {
     box.append(lpEl('p', 'lp-up-k', 'מה מקבלים בתוספת של ' + lpFmt(hi.total_ils - lo.total_ils)));
     const g = lpEl('ul', 'lp-gains');

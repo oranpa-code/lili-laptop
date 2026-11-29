@@ -19,25 +19,24 @@
   "warranty": "אחריות יצרן אמריקאית",
   "price_ils": null,
   "ship_ils": null,
-  "price_usd": 779.98,
+  "price_usd": 1299.99,
   "ship_usd": 40,
   "fx": 3.05,
   "vat": 0.18,
-  "price_note": "מחיר שיא-נמוך שדווח באמזון בפברואר 2026; משלוח מוערך. יש לבדוק מחיר עדכני וזמינות משלוח לישראל בעמוד",
-  "verified": "חלקי",
+  "price_note": "באמזון 1,299.99$ (מחיר בלאק פריידיי, נבדק ב־25.11.2026) + משלוח מוערך 40$ + מע״מ. לאמת בקופה",
+  "verified": "מאומת חלקית",
   "meets_all": true,
   "score": 8,
   "battery_wh": 64,
   "weight": "כ־1.5 ק״ג",
   "pros": [
-   "הזול ביותר שעומד בכל הדרישות",
    "מעבד אינטל חדש וחסכוני – סוללה ליום שלם",
-   "מסך 2K חד ונעים (90Hz)",
+   "מסך 2.5K חד ונעים (90Hz)",
    "מצלמת FHD טובה לשיחות וידאו"
   ],
   "cons": [
-   "מאמזון: מקלדת באנגלית ואחריות אמריקאית",
-   "המחיר מפברואר – לאמת בקופה"
+   "הרבה מעל התקציב",
+   "מאמזון: מקלדת באנגלית ואחריות אמריקאית"
   ]
  },
  {
@@ -45,7 +44,7 @@
   "name": "ASUS Vivobook S14 OLED (S5406SA)",
   "store": "Amazon (ארה״ב)",
   "origin": "abroad",
-  "url": "https://www.amazon.com/s?k=S5406SA-WH79",
+  "url": "https://www.amazon.com/dp/B0DV99XJD8",
   "screen": "14\" OLED WUXGA",
   "size_in": 14,
   "cpu": "Intel Core Ultra 7 258V",
@@ -60,12 +59,12 @@
   "warranty": "אחריות יצרן אמריקאית",
   "price_ils": null,
   "ship_ils": null,
-  "price_usd": 949.49,
+  "price_usd": 1271.95,
   "ship_usd": 40,
   "fx": 3.05,
   "vat": 0.18,
-  "price_note": "מחיר אחרון שנראה באמזון (לא במלאי בעת הבדיקה); משלוח מוערך",
-  "verified": "חלקי",
+  "price_note": "באמזון 1,271.95$ (נבדק לפני 4 ימים) + משלוח מוערך 40$ + מע״מ. לאמת בקופה",
+  "verified": "מאומת חלקית",
   "meets_all": true,
   "score": 9,
   "battery_wh": 75,
@@ -78,9 +77,8 @@
    "גוף מתכת קל"
   ],
   "cons": [
-   "מעל 3,200 ₪",
-   "מאמזון: מקלדת באנגלית ואחריות אמריקאית",
-   "לא היה במלאי בבדיקה האחרונה"
+   "הרבה מעל התקציב",
+   "מאמזון: מקלדת באנגלית ואחריות אמריקאית"
   ]
  },
  {
@@ -107,7 +105,7 @@
   "ship_usd": null,
   "fx": null,
   "vat": 0,
-  "price_note": "מחיר בשקלים כולל מע״מ + משלוח לישראל, כפי שמוצג באתר",
+  "price_note": "2,861.81 ₪ כולל מע״מ + 202.92 ₪ משלוח לישראל (נבדק שוב ב־29.11.2026, ערב)",
   "verified": "מאומת",
   "meets_all": false,
   "score": 5,
@@ -130,7 +128,7 @@
   "name": "ASUS Zenbook 14 OLED (UM3406GA-QD009)",
   "store": "זאפ (ישראל)",
   "origin": "israel",
-  "url": "https://www.zap.co.il/models.aspx?sog=c-pclaptop&db147733=2903808",
+  "url": "https://www.zap.co.il/model.aspx?modelid=1261590",
   "screen": "14\" OLED WUXGA",
   "size_in": 14,
   "cpu": "AMD Ryzen AI 7 445 (6 ליבות)",
@@ -143,14 +141,14 @@
   "os": "ללא מערכת הפעלה",
   "condition": "חדש",
   "warranty": "יבואן (לבדוק)",
-  "price_ils": 3282,
+  "price_ils": 4648,
   "ship_ils": 0,
   "price_usd": null,
   "ship_usd": null,
   "fx": null,
   "vat": 0,
-  "price_note": "״החל מ־״ ברשימת זאפ; לא אומת בעמוד חנות. ללא Windows – צריך רישיון",
-  "verified": "לא אומת",
+  "price_note": "״החל מ־4,648 ₪״ ברשימת זאפ; בעמוד הדגם ההצעות הן 5,488–5,490 ₪. ללא Windows",
+  "verified": "מאומת חלקית",
   "meets_all": true,
   "score": 7,
   "battery_wh": 75,
@@ -163,8 +161,8 @@
    "קל במיוחד"
   ],
   "cons": [
+   "מעל התקציב",
    "בלי Windows – צריך לקנות רישיון ולהתקין",
-   "המחיר לא אומת בחנות",
    "מעבד 6 ליבות, קצת פחות חזק"
   ]
  },
@@ -192,7 +190,7 @@
   "ship_usd": null,
   "fx": null,
   "vat": 0,
-  "price_note": "מחיר באתר (באילת 3,990 ₪). חסר זמנית במלאי",
+  "price_note": "4,708 ₪ בבאג (באילת 3,990 ₪). חסר זמנית במלאי",
   "verified": "מאומת",
   "meets_all": true,
   "score": 9,
@@ -233,8 +231,8 @@
   "ship_usd": null,
   "fx": null,
   "vat": 0,
-  "price_note": "מחיר מבצע בדף הקטגוריה",
-  "verified": "חלקי",
+  "price_note": "המחיר נלקח מתוצאת חיפוש ולא הצלחתי לאמת אותו בעמוד החנות. הקישור מוביל לרשימת המחשבים המחודשים עם 32GB",
+  "verified": "לא אומת",
   "meets_all": false,
   "score": 4,
   "battery_wh": null,
@@ -274,8 +272,8 @@
   "ship_usd": null,
   "fx": null,
   "vat": 0,
-  "price_note": "מחיר בדף הקטגוריה",
-  "verified": "חלקי",
+  "price_note": "המחיר נלקח מתוצאת חיפוש ולא הצלחתי לאמת אותו בעמוד החנות. הקישור מוביל לרשימת המחשבים המחודשים עם 32GB",
+  "verified": "לא אומת",
   "meets_all": false,
   "score": 4,
   "battery_wh": null,
@@ -290,6 +288,46 @@
    "מצלמה 720p",
    "אחסון 500GB – בדיוק על הגבול",
    "סוללה משומשת"
+  ]
+ },
+ {
+  "id": "zenbook-14-qd002w-16gb",
+  "name": "ASUS Zenbook 14 OLED (UM3406GA-QD002W) – 16GB",
+  "store": "זאפ (ישראל)",
+  "origin": "israel",
+  "url": "https://www.zap.co.il/model.aspx?modelid=1260456",
+  "screen": "14\" OLED WUXGA",
+  "size_in": 14,
+  "cpu": "AMD Ryzen AI 5 430",
+  "ram_gb": 16,
+  "ssd_gb": 1024,
+  "battery": "75Wh",
+  "battery_score": 3,
+  "camera": "FHD + IR",
+  "camera_score": 3,
+  "os": "Windows 11 Home",
+  "condition": "חדש",
+  "warranty": "יבואן (לבדוק בחנות)",
+  "price_ils": 3767,
+  "ship_ils": 0,
+  "price_usd": null,
+  "ship_usd": null,
+  "fx": null,
+  "vat": 0,
+  "price_note": "״החל מ־3,767 ₪״ בזאפ, בהשוואה בין 13 חנויות. חלופה עם 16GB במקום 32GB",
+  "verified": "מאומת חלקית",
+  "meets_all": false,
+  "score": 8,
+  "battery_wh": 75,
+  "weight": "1.2 ק״ג",
+  "pros": [
+   "כמעט כל הדרישות: מסך OLED, סוללה 75Wh, מצלמת FHD עם זיהוי פנים",
+   "Windows בעברית מותקן, קנייה בארץ",
+   "16GB מספיקים בהחלט לגלישה, שיחות וידאו ותמונות"
+  ],
+  "cons": [
+   "16GB ולא 32GB",
+   "מעט מעל 3,700 ₪"
   ]
  }
 ]
